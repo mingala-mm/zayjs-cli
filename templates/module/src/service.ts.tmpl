@@ -1,0 +1,49 @@
+import { randomUUID } from "node:crypto";
+import type { ModuleDatabaseAccess } from "@zay/module-sdk";
+
+export interface {{pascalName}}Record {
+  id: string;
+  title: string;
+  status: string;
+  createdAt: string;
+}
+
+export class {{pascalName}}Service {
+  constructor(private readonly db: ModuleDatabaseAccess) {}
+
+  async list(): Promise<{{pascalName}}Record[]> {
+    const res = await this.db.query<{
+      id: string;
+      title: string;
+      status: string;
+      created_at: string;
+    }>(`SELECT id, title, status, created_at FROM "{{tableName}}" ORDER BY created_at DESC LIMIT 100`);
+
+    return res.rows.map((row) => ({
+      id: row.id,
+      title: row.title,
+      status: row.status,
+      createdAt: String(row.created_at),
+    }));
+  }
+
+  async create(title: string): Promise<{{pascalName}}Record> {
+    const id = `{{snake}}_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const res = await this.db.query<{
+      id: string;
+      title: string;
+      status: string;
+      created_at: string;
+    }>(
+      `INSERT INTO "{{tableName}}" ("id", "title", "status") VALUES ($1, $2, 'active') RETURNING id, title, status, created_at`,
+      [id, title.trim()],
+    );
+    const row = res.rows[0]!;
+    return {
+      id: row.id,
+      title: row.title,
+      status: row.status,
+      createdAt: String(row.created_at),
+    };
+  }
+}

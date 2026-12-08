@@ -1,0 +1,60 @@
+import { z } from "zod";
+import { defineModule, type ZayModule } from "@zay/module-sdk";
+import { migration0001Init } from "./migrations/0001_init.js";
+import { create{{pascalName}}AdminRouter, create{{pascalName}}StoreRouter } from "./routes.js";
+import { {{pascalName}}Service } from "./service.js";
+
+export const {{camelName}}ConfigSchema = z.object({
+  enabled: z.boolean().default(true),
+});
+
+export type {{pascalName}}Config = z.infer<typeof {{camelName}}ConfigSchema>;
+
+export function create{{pascalName}}Module(): ZayModule<unknown, {{pascalName}}Config> {
+  return defineModule<unknown, {{pascalName}}Config>({
+    manifest: {
+      name: "{{packageName}}",
+      version: "0.1.0",
+      description: "Custom ZayJS {{distribution}} business module ({{slug}})",
+      distribution: "{{distribution}}",
+      compatibility: {
+        core: ">=0.1.0 <1.0.0",
+        sdk: "^0.1.0",
+      },
+      capabilities: ["{{slug}}"],
+      tablePrefix: "{{tablePrefix}}",
+    },
+    configSchema: {{camelName}}ConfigSchema,
+    database: {
+      tablePrefix: "{{tablePrefix}}",
+      tables: {
+        {{snake}}_records: { name: "{{tableName}}" },
+      },
+      migrations: [migration0001Init],
+    },
+    permissions: [
+      { key: "{{slug}}:read", description: "Read {{slug}} records", module: "{{slug}}" },
+      { key: "{{slug}}:write", description: "Create and update {{slug}} records", module: "{{slug}}" },
+    ],
+    admin: {
+      navItems: [
+        {
+          id: "{{slug}}",
+          label: "{{pascalName}}",
+          path: "/{{slug}}",
+          requiredPermission: "{{slug}}:read",
+        },
+      ],
+    },
+    register(ctx) {
+      if (!ctx.config.enabled) return;
+
+      const service = new {{pascalName}}Service(ctx.db);
+      ctx.services.register("{{slug}}.service", service);
+      ctx.mountStoreRouter("/{{slug}}", create{{pascalName}}StoreRouter(service));
+      ctx.mountAdminRouter("/{{slug}}", create{{pascalName}}AdminRouter(service, ctx.rbac));
+    },
+  });
+}
+
+export default create{{pascalName}}Module;

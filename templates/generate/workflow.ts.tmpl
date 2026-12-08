@@ -1,0 +1,27 @@
+import { createStep, createWorkflow, stepResponse } from "@zay/core";
+
+export interface {{pascal}}WorkflowInput {
+  referenceId: string;
+}
+
+export function build{{pascal}}Workflow() {
+  const executeStep = createStep<{{pascal}}WorkflowInput, { referenceId: string; completed: boolean }>(
+    "{{slug}}:execute",
+    async (input) => {
+      return stepResponse(
+        { referenceId: input.referenceId, completed: true },
+        { referenceId: input.referenceId },
+      );
+    },
+    async (_compensationData) => {
+      // Compensate side effects if a downstream step fails
+    },
+  );
+
+  return createWorkflow<{{pascal}}WorkflowInput, { referenceId: string; completed: boolean }>(
+    "{{slug}}",
+    async (input, { runStep }) => {
+      return runStep(executeStep, input);
+    },
+  );
+}

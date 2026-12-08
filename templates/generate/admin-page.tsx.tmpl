@@ -1,0 +1,24 @@
+import { defineModuleAdminExtension } from "@zay/admin-sdk";
+
+function {{pascal}}AdminPage() {
+  return (
+    <div className="space-y-4">
+      <h1 className="text-lg font-semibold text-slate-900">{{pascal}}</h1>
+      <p className="text-sm text-slate-500">
+        Custom ZayJS admin extension page for {{camel}}.
+      </p>
+    </div>
+  );
+}
+
+export const {{camel}}AdminExtension = defineModuleAdminExtension({
+  moduleName: "{{slug}}",
+  routes: [
+    {
+      path: "/{{slug}}",
+      label: "{{pascal}}",
+      requiredPermission: "{{slug}}:read",
+      component: {{pascal}}AdminPage,
+    },
+  ],
+});

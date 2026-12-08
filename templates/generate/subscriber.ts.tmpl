@@ -1,0 +1,7 @@
+import type { EventBusLike } from "@zay/module-sdk";
+
+export function register{{pascal}}Subscriber(events: EventBusLike): () => void {
+  return events.subscribe("{{eventName}}", async (payload) => {
+    console.info("[subscriber:{{slug}}] received {{eventName}}:", payload);
+  });
+}

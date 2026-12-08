@@ -1,0 +1,10 @@
+import type { ModuleDatabaseAccess } from "@zay/module-sdk";
+
+export class {{pascal}}Service {
+  constructor(private readonly db: ModuleDatabaseAccess) {}
+
+  async healthCheck(): Promise<{ ok: boolean }> {
+    await this.db.query("SELECT 1");
+    return { ok: true };
+  }
+}

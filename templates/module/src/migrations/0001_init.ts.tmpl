@@ -1,0 +1,17 @@
+import type { ModuleMigrationEntry } from "@zay/module-sdk";
+
+export const migration0001Init: ModuleMigrationEntry = {
+  id: "0001_init_{{snake}}",
+  description: "Create {{tableName}} table for {{packageName}}",
+  upSql: `
+    CREATE TABLE IF NOT EXISTS "{{tableName}}" (
+      "id" text PRIMARY KEY,
+      "title" text NOT NULL,
+      "status" text NOT NULL DEFAULT 'active',
+      "metadata" jsonb,
+      "created_at" timestamptz NOT NULL DEFAULT now(),
+      "updated_at" timestamptz NOT NULL DEFAULT now()
+    );
+  `,
+  downSql: `DROP TABLE IF EXISTS "{{tableName}}";`,
+};

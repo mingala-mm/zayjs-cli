@@ -1,0 +1,23 @@
+import { Hono } from "hono";
+import {
+  requireModulePermission,
+  respond,
+  type RbacPrincipal,
+  type RbacServiceLike,
+} from "@zay/module-sdk";
+
+type RouteEnv = {
+  Variables: {
+    principal: RbacPrincipal | null;
+  };
+};
+
+export function create{{pascal}}Router(rbac: RbacServiceLike) {
+  const router = new Hono<RouteEnv>();
+
+  router.get("/", requireModulePermission(rbac, "{{slug}}:read"), (c) =>
+    respond.ok(c, { resource: "{{snake}}", items: [] }),
+  );
+
+  return router;
+}

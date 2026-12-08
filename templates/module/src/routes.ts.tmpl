@@ -1,0 +1,57 @@
+import { Hono } from "hono";
+import { z } from "zod";
+import {
+  requireModulePermission,
+  respond,
+  type RbacPrincipal,
+  type RbacServiceLike,
+} from "@zay/module-sdk";
+import type { {{pascalName}}Service } from "./service.js";
+
+type ModuleEnv = {
+  Variables: {
+    principal: RbacPrincipal | null;
+  };
+};
+
+const createRecordSchema = z.object({
+  title: z.string().trim().min(1, "Title is required"),
+});
+
+export function create{{pascalName}}StoreRouter(service: {{pascalName}}Service) {
+  const router = new Hono<ModuleEnv>();
+
+  router.get("/health", (c) =>
+    respond.ok(c, { module: "{{packageName}}", status: "ok" }),
+  );
+
+  router.get("/records", async (c) => {
+    const records = await service.list();
+    return respond.ok(c, { records, count: records.length });
+  });
+
+  return router;
+}
+
+export function create{{pascalName}}AdminRouter(
+  service: {{pascalName}}Service,
+  rbac: RbacServiceLike,
+) {
+  const router = new Hono<ModuleEnv>();
+
+  router.get("/records", requireModulePermission(rbac, "{{slug}}:read"), async (c) => {
+    const records = await service.list();
+    return respond.ok(c, { records, count: records.length });
+  });
+
+  router.post("/records", requireModulePermission(rbac, "{{slug}}:write"), async (c) => {
+    const parsed = createRecordSchema.safeParse(await c.req.json().catch(() => ({})));
+    if (!parsed.success) {
+      return respond.error(c, parsed.error);
+    }
+    const record = await service.create(parsed.data.title);
+    return respond.created(c, { record });
+  });
+
+  return router;
+}
