@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Mingala-IT/zayjs-cli.git"
+    "url": "https://github.com/mingala-mm/zayjs-cli.git"
   },
   "engines": {
     "node": ">=22.0.0"

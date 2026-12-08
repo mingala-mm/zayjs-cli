@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-export const DEFAULT_FRAMEWORK_REPO = "Mingala-IT/zayjs";
+export const DEFAULT_FRAMEWORK_REPO = "mingala-mm/zayjs";
 export const DEFAULT_FRAMEWORK_REF = "v0.1.0-beta.1";
 
 const STRIPPED_PATHS = [
@@ -39,7 +39,7 @@ export function validateFrameworkRef(ref: string): string {
 }
 
 /**
- * Downloads a versioned GitHub archive from `Mingala-IT/zayjs` (or copies from
+ * Downloads a versioned GitHub archive from `mingala-mm/zayjs` (or copies from
  * `--from-local` for offline/CI testing) into `targetDir` and strips monorepo-only
  * files so the resulting project is a clean standalone ZayJS store workspace.
  */

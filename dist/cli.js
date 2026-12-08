@@ -736,7 +736,7 @@ import { execFileSync as execFileSync2 } from "child_process";
 import { cpSync, existsSync as existsSync7, mkdirSync as mkdirSync3, rmSync as rmSync2, writeFileSync as writeFileSync5 } from "fs";
 import { tmpdir } from "os";
 import { join as join7, resolve as resolve4 } from "path";
-var DEFAULT_FRAMEWORK_REPO = "Mingala-IT/zayjs";
+var DEFAULT_FRAMEWORK_REPO = "mingala-mm/zayjs";
 var DEFAULT_FRAMEWORK_REF = "v0.1.0-beta.1";
 var STRIPPED_PATHS = [
   ".git",
@@ -1074,8 +1074,8 @@ Global Options:
   -v, --version       Show CLI version
 
 Install & Run from GitHub (no npm publish required):
-  npx github:Mingala-IT/zayjs-cli --help
-  pnpm add -g github:Mingala-IT/zayjs-cli
+  npx github:mingala-mm/zayjs-cli --help
+  pnpm add -g github:mingala-mm/zayjs-cli
 `);
 }
 async function main() {
