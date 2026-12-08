@@ -46,7 +46,7 @@ npx github:Mingala-IT/zayjs-cli new my-store
 Or install persistently on your `PATH` so `zay` is available everywhere:
 
 ```bash
-npm install -g github:Mingala-IT/zayjs-cli
+npm install -g https://github.com/Mingala-IT/zayjs-cli/archive/refs/heads/main.tar.gz
 zay --version
 ```
 
