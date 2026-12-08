@@ -1083,11 +1083,11 @@ async function main() {
   const rawArgs = process.argv.slice(2);
   const parsed = parseCliArgs(rawArgs);
   const [command, ...restPositionals] = parsed.positionals;
-  if (getBooleanFlag(parsed.flags, "version") && !command) {
+  if (command === "version" || getBooleanFlag(parsed.flags, "version") && !command) {
     console.log(`zay v${CLI_VERSION}`);
     return;
   }
-  if (!command || getBooleanFlag(parsed.flags, "help") && !command) {
+  if (!command || command === "help" || getBooleanFlag(parsed.flags, "help") && !command) {
     printMainHelp();
     return;
   }

@@ -22,8 +22,7 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "prepare": "node -e \"if (!require('node:fs').existsSync('dist/cli.js')) { process.exit(1); }\" || npm run build"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
