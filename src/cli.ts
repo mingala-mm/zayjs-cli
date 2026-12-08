@@ -57,7 +57,7 @@ Global Options:
 
 Install & Run from GitHub (no npm publish required):
   npx github:Mingala-IT/zayjs-cli --help
-  npm install -g https://github.com/Mingala-IT/zayjs-cli/archive/refs/heads/main.tar.gz
+  pnpm add -g github:Mingala-IT/zayjs-cli
 `);
 }
 
