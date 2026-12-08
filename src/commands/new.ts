@@ -27,7 +27,7 @@ Options:
 Examples:
   zay new my-store
   zay new my-store --package-manager npm
-  zay new my-store --ref v0.1.0
+  zay new my-store --ref v0.1.0-beta.1
 `);
     process.exit(projectArg ? 0 : 1);
   }

@@ -737,7 +737,7 @@ import { cpSync, existsSync as existsSync7, mkdirSync as mkdirSync3, rmSync as r
 import { tmpdir } from "os";
 import { join as join7, resolve as resolve4 } from "path";
 var DEFAULT_FRAMEWORK_REPO = "Mingala-IT/zayjs";
-var DEFAULT_FRAMEWORK_REF = "v0.1.0";
+var DEFAULT_FRAMEWORK_REF = "v0.1.0-beta.1";
 var STRIPPED_PATHS = [
   ".git",
   ".github",
@@ -828,7 +828,7 @@ Options:
 Examples:
   zay new my-store
   zay new my-store --package-manager npm
-  zay new my-store --ref v0.1.0
+  zay new my-store --ref v0.1.0-beta.1
 `);
     process.exit(projectArg ? 0 : 1);
   }

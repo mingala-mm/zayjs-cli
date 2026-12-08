@@ -53,7 +53,7 @@ zay --version
 ### Quickstart Workflow
 
 ```bash
-# 1. Scaffold a new standalone ZayJS store (pinned to release tag v0.1.0)
+# 1. Scaffold a new standalone ZayJS store (pinned to release tag v0.1.0-beta.1)
 zay new my-store
 cd my-store
 
@@ -90,7 +90,7 @@ Options for `zay new <name>`:
 | Flag | Default | Description |
 |---|---|---|
 | `--package-manager`, `--pm` | `pnpm` | Target package manager (`pnpm` or `npm`) |
-| `--ref`, `--version` | `v0.1.0` | Pinned GitHub release tag or commit SHA (never unpinned `main` by default) |
+| `--ref`, `--version` | `v0.1.0-beta.1` | Pinned GitHub release tag or commit SHA (never unpinned `main` by default) |
 | `--repo` | `Mingala-IT/zayjs` | Override source GitHub repository |
 | `--from-local <path>` | — | Copy framework starter from a local directory (for offline or CI testing) |
 | `--skip-install` | `false` | Scaffold files without running dependency installation |
