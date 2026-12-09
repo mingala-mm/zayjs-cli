@@ -1,6 +1,6 @@
 # ZayJS CLI Reference
 
-Official GitHub-installable command-line interface for the **ZayJS** modular headless commerce framework (`mingala-mm/zayjs`).
+Official GitHub-installable command-line interface for the **ZayJS** modular headless commerce framework (`mingalahq/zayjs`).
 
 Zero npm publishing required — run directly from GitHub with `npx` or install globally with `npm`.
 
@@ -11,7 +11,7 @@ Zero npm publishing required — run directly from GitHub with `npx` or install 
 ```mermaid
 flowchart LR
   dev["Developer Terminal"]:::entry --> cli["zayjs-cli (GitHub)"]:::ioc
-  cli -->|"Pinned Release Tag"| gh["mingala-mm/zayjs Archive"]:::app
+  cli -->|"Pinned Release Tag"| gh["mingalahq/zayjs Archive"]:::app
   gh --> proj["Standalone Store Workspace"]:::data
   proj --> mods["Custom Business Modules"]:::async
   proj --> db["PostgreSQL + Drizzle"]:::db
@@ -39,14 +39,14 @@ flowchart LR
 Run directly from GitHub without installing permanently (`npx` executes the CLI temporarily):
 
 ```bash
-npx github:mingala-mm/zayjs-cli --help
-npx github:mingala-mm/zayjs-cli new my-store
+npx github:mingalahq/zayjs-cli --help
+npx github:mingalahq/zayjs-cli new my-store
 ```
 
 Or install persistently on your `PATH` so `zay` is available everywhere:
 
 ```bash
-pnpm add -g github:mingala-mm/zayjs-cli
+pnpm add -g github:mingalahq/zayjs-cli
 zay --version
 ```
 
@@ -78,7 +78,7 @@ zay dev
 
 | Command | Description |
 |---|---|
-| `zay new <name>` | Create a new ZayJS store from a pinned `mingala-mm/zayjs` release tag or commit SHA |
+| `zay new <name>` | Create a new ZayJS store from a pinned `mingalahq/zayjs` release tag or commit SHA |
 | `zay dev` | Start the ZayJS development server (`@zay/server`) |
 | `zay build` | Build all workspace packages and applications in dependency order |
 | `zay start` | Start the compiled production server (`@zay/server`) |
@@ -91,7 +91,7 @@ Options for `zay new <name>`:
 |---|---|---|
 | `--package-manager`, `--pm` | `pnpm` | Target package manager (`pnpm` or `npm`) |
 | `--ref`, `--version` | `v0.1.0-beta.1` | Pinned GitHub release tag or commit SHA (never unpinned `main` by default) |
-| `--repo` | `mingala-mm/zayjs` | Override source GitHub repository |
+| `--repo` | `mingalahq/zayjs` | Override source GitHub repository |
 | `--from-local <path>` | — | Copy framework starter from a local directory (for offline or CI testing) |
 | `--skip-install` | `false` | Scaffold files without running dependency installation |
 
@@ -136,7 +136,7 @@ Pass `--module <slug>` to place generated files inside `src/modules/<slug>/src/`
 Because `@zay/core`, `@zay/db`, `@zay/module-sdk`, `@zay/types`, `@zay/admin-sdk`, `@zay/js-sdk`, `@zay/config`, `@zay/utils`, and `@zay/ui` are distributed via GitHub rather than npm:
 
 1. **Zero-dependency CLI**: `zayjs-cli` uses only Node.js `>=22` built-in APIs and ships `dist/cli.js` + `templates/` directly from GitHub (`~15 kB` packed), avoiding npm publishing or runtime install overhead.
-2. **Versioned Starter Archives**: `zay new` downloads a pinned archive from `https://codeload.github.com/mingala-mm/zayjs/tar.gz/<ref>`, strips monorepo-only directories (`apps/docs`, `.github`, `packages/create-*`), and generates a standalone merchant workspace independent of any local framework clone.
+2. **Versioned Starter Archives**: `zay new` downloads a pinned archive from `https://codeload.github.com/mingalahq/zayjs/tar.gz/<ref>`, strips monorepo-only directories (`apps/docs`, `.github`, `packages/create-*`), and generates a standalone merchant workspace independent of any local framework clone.
 3. **Package Manager Parity**:
    - **`pnpm` (default)**: Retains `pnpm-workspace.yaml` and `workspace:*` protocol.
    - **`npm` (`--package-manager npm`)**: Rewrites `workspace:*` to exact workspace versions (`0.1.0`), configures `"workspaces"` in root `package.json`, adapts root scripts to `npm -w`, and removes `pnpm-lock.yaml` / `pnpm-workspace.yaml` so only one lockfile exists.

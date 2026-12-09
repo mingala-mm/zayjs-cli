@@ -56,8 +56,8 @@ Global Options:
   -v, --version       Show CLI version
 
 Install & Run from GitHub (no npm publish required):
-  npx github:mingala-mm/zayjs-cli --help
-  pnpm add -g github:mingala-mm/zayjs-cli
+  npx github:mingalahq/zayjs-cli --help
+  pnpm add -g github:mingalahq/zayjs-cli
 `);
 }
 

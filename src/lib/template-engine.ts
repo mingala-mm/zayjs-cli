@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 /**
  * Resolves the `templates/` directory whether running from `src/` (Vitest/dev)
- * or bundled `dist/cli.js` (installed via `npx github:mingala-mm/zayjs-cli`).
+ * or bundled `dist/cli.js` (installed via `npx github:mingalahq/zayjs-cli`).
  */
 export function resolveTemplatesRoot(): string {
   const currentDir = dirname(fileURLToPath(import.meta.url));
